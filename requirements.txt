@@ -13,5 +13,5 @@ torch
 nltk
 scikit-learn
 openai
-# Temporarily disabled due to build issues
-# llama-cpp-python
+gunicorn
+psycopg2-binary
