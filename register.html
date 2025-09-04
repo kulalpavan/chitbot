@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitbot Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center min-h-screen p-4">
+
+  <div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
+    <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">Create Account</h1>
+    
+    <form id="registerForm" class="mb-6">
+      <div class="mb-4">
+        <input type="text" id="username" placeholder="Username" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="mb-4">
+        <input type="email" id="email" placeholder="Email" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="mb-4">
+        <input type="password" id="password" placeholder="Password" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <p class="text-xs text-gray-500 mt-1">Password must be at least 8 characters long</p>
+      </div>
+      <button type="submit"
+              class="w-full bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition">
+        Register
+      </button>
+    </form>
+
+    <div class="text-center mb-6">
+      <span class="text-gray-500">Already have an account?</span>
+      <a href="/" class="text-blue-500 hover:text-blue-700 ml-1">Login</a>
+    </div>
+
+    <div class="relative mb-6">
+      <hr class="border-t border-gray-300">
+      <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-gray-500">or</span>
+    </div>
+
+    <!-- Google -->
+    <a href="/auth/google"
+       class="w-full flex items-center justify-center mb-4 bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition">
+      <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5 mr-2"> Continue with Google
+    </a>
+
+    <!-- Facebook -->
+    <a href="/auth/facebook"
+       class="w-full flex items-center justify-center mb-4 bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition">
+      <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" class="w-5 h-5 mr-2"> Continue with Facebook
+    </a>
+
+    <!-- Microsoft -->
+    <a href="/auth/microsoft"
+       class="w-full flex items-center justify-center mb-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-900 transition">
+      <img src="https://www.svgrepo.com/show/475623/microsoft-color.svg" class="w-5 h-5 mr-2"> Continue with Microsoft
+    </a>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      try {
+        const response = await fetch('/auth/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ username, email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          // Store tokens
+          localStorage.setItem('access_token', data.access_token);
+          localStorage.setItem('refresh_token', data.refresh_token);
+          
+          // Redirect to chat
+          window.location.href = '/chat.html';
+        } else {
+          alert(data.error || 'Registration failed');
+        }
+      } catch (error) {
+        console.error('Registration error:', error);
+        alert('Registration failed. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

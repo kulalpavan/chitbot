@@ -1,0 +1,17 @@
+Flask
+Flask-JWT-Extended
+Flask-Bcrypt
+Flask-CORS
+Flask-SQLAlchemy
+Authlib
+python-dotenv
+deep-translator
+requests
+langdetect
+transformers
+torch
+nltk
+scikit-learn
+openai
+# Temporarily disabled due to build issues
+# llama-cpp-python
